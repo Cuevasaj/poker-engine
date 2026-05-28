@@ -56,9 +56,19 @@ typedef struct Card
     Suit suit;
 } Card;
 
+String get_rank_name(Card *card)
+{
+    return rank_names[card->rank];
+}
+
+String get_suit_name(Card *card)
+{
+    return suit_names[card->suit];
+}
+
 void print_card(Card *card)
 {
-    printf("%s of %s\n", rank_names[card->rank], suit_names[card->suit]);
+    printf("%s of %s\n", get_rank_name(card), get_suit_name(card));
 };
 
 int main()
