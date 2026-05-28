@@ -1,7 +1,73 @@
 #include <stdio.h>
 
+typedef char *String;
+
+typedef enum
+{
+    HEARTS,
+    DIAMONDS,
+    SPADES,
+    CLUBS,
+} Suit;
+
+typedef enum
+{
+    ACE,
+    TWO,
+    THREE,
+    FOUR,
+    FIVE,
+    SIX,
+    SEVEN,
+    EIGHT,
+    NINE,
+    TEN,
+    JACK,
+    QUEEN,
+    KING,
+} Rank;
+
+const String rank_names[] = {
+    [ACE] = "Ace",
+    [TWO] = "2",
+    [THREE] = "3",
+    [FOUR] = "4",
+    [FIVE] = "5",
+    [SIX] = "6",
+    [SEVEN] = "7",
+    [EIGHT] = "8",
+    [NINE] = "9",
+    [TEN] = "10",
+    [JACK] = "Jack",
+    [QUEEN] = "Queen",
+    [KING] = "King",
+};
+
+const String suit_names[] = {
+    [HEARTS] = "Hearts",
+    [DIAMONDS] = "Diamonds",
+    [SPADES] = "Spades",
+    [CLUBS] = "Clubs",
+};
+
+typedef struct Card
+{
+    Rank rank;
+    Suit suit;
+} Card;
+
+void print_card(Card *card)
+{
+    printf("%s of %s\n", rank_names[card->rank], suit_names[card->suit]);
+};
+
 int main()
 {
-    printf("Hello World!\n");
+    Card card;
+    card.rank = ACE;
+    card.suit = HEARTS;
+
+    print_card(&card);
+
     return 0;
 }
