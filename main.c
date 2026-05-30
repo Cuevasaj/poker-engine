@@ -79,18 +79,16 @@ typedef struct Deck
 
 } Deck;
 
-int main()
+Deck fill_deck()
 {
-
     Deck deck;
-
     int i = 0;
-
     for (int suit = 0; suit < SUIT_COUNT; suit++)
     {
 
         for (int rank = 0; rank < RANK_COUNT; rank++)
         {
+
             Card card;
             card.suit = suit;
             card.rank = rank;
@@ -98,8 +96,16 @@ int main()
             deck.cards[i] = card;
             i++;
 
-            print_card(&card);
+            // print_card(&card);
         }
     }
+    return deck;
+}
+
+int main()
+{
+
+    Deck deck = fill_deck();
+
     return 0;
 }
