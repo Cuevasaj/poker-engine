@@ -8,6 +8,7 @@ typedef enum
     DIAMONDS,
     SPADES,
     CLUBS,
+    SUIT_COUNT,
 } Suit;
 
 typedef enum
@@ -25,6 +26,7 @@ typedef enum
     JACK,
     QUEEN,
     KING,
+    RANK_COUNT,
 } Rank;
 
 const String rank_names[] = {
@@ -71,13 +73,33 @@ void print_card(Card *card)
     printf("%s of %s\n", get_rank_name(card), get_suit_name(card));
 };
 
+typedef struct Deck
+{
+    Card cards[52];
+
+} Deck;
+
 int main()
 {
-    Card card;
-    card.rank = ACE;
-    card.suit = HEARTS;
 
-    print_card(&card);
+    Deck deck;
 
+    int i = 0;
+
+    for (int suit = 0; suit < SUIT_COUNT; suit++)
+    {
+
+        for (int rank = 0; rank < RANK_COUNT; rank++)
+        {
+            Card card;
+            card.suit = suit;
+            card.rank = rank;
+
+            deck.cards[i] = card;
+            i++;
+
+            print_card(&card);
+        }
+    }
     return 0;
 }
