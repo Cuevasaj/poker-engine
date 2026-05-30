@@ -80,12 +80,15 @@ void print_card(Card *card)
 typedef struct Deck
 {
     Card cards[52];
+    int top;
 
 } Deck;
 
 Deck new_deck()
 {
     Deck deck;
+    deck.top = DECK_SIZE;
+
     int i = 0;
     for (int suit = 0; suit < SUIT_COUNT; suit++)
     {
@@ -128,13 +131,54 @@ void print_deck(Deck deck)
         print_card(&deck.cards[i]);
     }
 }
+
+Card draw(Deck *deck)
+{
+    deck->top--;
+    return deck->cards[deck->top];
+};
+
+typedef struct Player
+{
+    String name;
+    float stack; // players money
+    Card cards[2];
+
+} Player;
+
+void print_player(Player *player)
+{
+    printf("Player: %s | Stack: %f \nCards:\n", player->name, player->stack);
+    print_card(&player->cards[0]);
+    print_card(&player->cards[1]);
+};
+
 int main()
 {
     srand((unsigned int)time(NULL));
 
     Deck deck = new_deck();
     shuffle(&deck);
-    print_deck(deck);
+    // print_deck(deck);
+    Card current_card = draw(&deck);
+    print_card(&current_card);
+    current_card = draw(&deck);
+    print_card(&current_card);
+    current_card = draw(&deck);
+    print_card(&current_card);
+    current_card = draw(&deck);
+    print_card(&current_card);
+    current_card = draw(&deck);
+    print_card(&current_card);
+    current_card = draw(&deck);
+    print_card(&current_card);
 
+    Player alexis;
+    alexis.name = "Alexis";
+    alexis.stack = 1000.00;
+    alexis.cards[0] = draw(&deck);
+    alexis.cards[1] = draw(&deck);
+
+    print_player(&alexis);
     return 0;
 }
