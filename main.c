@@ -1,4 +1,8 @@
 #include <stdio.h>
+#include <stdlib.h>
+#include <time.h>
+
+const int DECK_SIZE = 52;
 
 typedef char *String;
 
@@ -79,7 +83,7 @@ typedef struct Deck
 
 } Deck;
 
-Deck fill_deck()
+Deck new_deck()
 {
     Deck deck;
     int i = 0;
@@ -102,10 +106,35 @@ Deck fill_deck()
     return deck;
 }
 
-int main()
+// void shuffle func, should just modify the deck,
+void shuffle(Deck *deck)
 {
 
-    Deck deck = fill_deck();
+    for (int i = DECK_SIZE - 1; i > 0; i--)
+    {
+        int j = rand() % (i + 1);
+
+        Card temp = deck->cards[i];
+        deck->cards[i] = deck->cards[j];
+
+        deck->cards[j] = temp;
+    }
+}
+
+void print_deck(Deck deck)
+{
+    for (int i = 0; i < DECK_SIZE; i++)
+    {
+        print_card(&deck.cards[i]);
+    }
+}
+int main()
+{
+    srand((unsigned int)time(NULL));
+
+    Deck deck = new_deck();
+    shuffle(&deck);
+    print_deck(deck);
 
     return 0;
 }
