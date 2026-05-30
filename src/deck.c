@@ -1,37 +1,7 @@
 #include <stdio.h>
 #include <stdlib.h>
-#include <time.h>
-
+#include "deck.h"
 const int DECK_SIZE = 52;
-
-typedef char *String;
-
-typedef enum
-{
-    HEARTS,
-    DIAMONDS,
-    SPADES,
-    CLUBS,
-    SUIT_COUNT,
-} Suit;
-
-typedef enum
-{
-    ACE,
-    TWO,
-    THREE,
-    FOUR,
-    FIVE,
-    SIX,
-    SEVEN,
-    EIGHT,
-    NINE,
-    TEN,
-    JACK,
-    QUEEN,
-    KING,
-    RANK_COUNT,
-} Rank;
 
 const String rank_names[] = {
     [ACE] = "Ace",
@@ -56,12 +26,6 @@ const String suit_names[] = {
     [CLUBS] = "Clubs",
 };
 
-typedef struct Card
-{
-    Rank rank;
-    Suit suit;
-} Card;
-
 String get_rank_name(Card *card)
 {
     return rank_names[card->rank];
@@ -76,13 +40,6 @@ void print_card(Card *card)
 {
     printf("%s of %s\n", get_rank_name(card), get_suit_name(card));
 };
-
-typedef struct Deck
-{
-    Card cards[52];
-    int top;
-
-} Deck;
 
 Deck new_deck()
 {
@@ -108,7 +65,6 @@ Deck new_deck()
     }
     return deck;
 }
-
 // void shuffle func, should just modify the deck,
 void shuffle(Deck *deck)
 {
@@ -123,62 +79,15 @@ void shuffle(Deck *deck)
         deck->cards[j] = temp;
     }
 }
-
 void print_deck(Deck deck)
 {
     for (int i = 0; i < DECK_SIZE; i++)
     {
         print_card(&deck.cards[i]);
     }
-}
-
+};
 Card draw(Deck *deck)
 {
     deck->top--;
     return deck->cards[deck->top];
 };
-
-typedef struct Player
-{
-    String name;
-    float stack; // players money
-    Card cards[2];
-
-} Player;
-
-void print_player(Player *player)
-{
-    printf("Player: %s | Stack: %f \nCards:\n", player->name, player->stack);
-    print_card(&player->cards[0]);
-    print_card(&player->cards[1]);
-};
-
-int main()
-{
-    srand((unsigned int)time(NULL));
-
-    Deck deck = new_deck();
-    shuffle(&deck);
-    // print_deck(deck);
-    Card current_card = draw(&deck);
-    print_card(&current_card);
-    current_card = draw(&deck);
-    print_card(&current_card);
-    current_card = draw(&deck);
-    print_card(&current_card);
-    current_card = draw(&deck);
-    print_card(&current_card);
-    current_card = draw(&deck);
-    print_card(&current_card);
-    current_card = draw(&deck);
-    print_card(&current_card);
-
-    Player alexis;
-    alexis.name = "Alexis";
-    alexis.stack = 1000.00;
-    alexis.cards[0] = draw(&deck);
-    alexis.cards[1] = draw(&deck);
-
-    print_player(&alexis);
-    return 0;
-}
