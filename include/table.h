@@ -11,6 +11,7 @@ typedef struct Table
     int dealer_index;
     int turn_index;
     int total_players;
+    Deck deck;
 } Table;
 
 int add_player(Table *table, Player player);

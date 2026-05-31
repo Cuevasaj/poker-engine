@@ -2,7 +2,6 @@
 #define PLAYER_H
 #include "deck.h"
 
-
 typedef struct Player
 {
     String name;
@@ -12,9 +11,5 @@ typedef struct Player
 } Player;
 
 void print_player(Player *player);
-
-
-
-
 
 #endif
